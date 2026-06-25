@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Excel Cleaner</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Excel Cleaner</p>
+        <h1>Make Excel files lighter in one click</h1>
+        <p class="subtitle">Upload your workbook, remove hidden bloat, and download a cleaner file.</p>
+      </section>
+
+      <section class="upload-card" aria-label="Workbook upload">
+        <div id="dropZone" class="drop-zone" tabindex="0">
+          <div class="upload-icon" aria-hidden="true">↑</div>
+          <h2>Drop your .xlsx file here</h2>
+          <p>or choose a workbook from your device</p>
+          <input id="fileInput" type="file" accept=".xlsx" />
+          <button id="chooseButton" class="secondary-button" type="button">Choose File</button>
+        </div>
+
+        <div id="fileDetails" class="file-details hidden">
+          <div>
+            <span class="label">Selected workbook</span>
+            <strong id="fileName"></strong>
+          </div>
+          <span id="fileSize" class="size-pill"></span>
+        </div>
+
+        <details class="advanced">
+          <summary>Advanced options</summary>
+          <label><input type="checkbox" checked disabled /> Clean excess formatting</label>
+          <label><input type="checkbox" checked disabled /> Remove metadata</label>
+          <label><input type="checkbox" checked disabled /> Optimize workbook package</label>
+        </details>
+
+        <button id="cleanButton" class="primary-button" type="button" disabled>
+          Clean Workbook
+        </button>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <section id="result" class="result hidden" aria-label="Cleaning result">
+          <p class="success-label">Cleaned workbook ready</p>
+          <div class="result-grid">
+            <div>
+              <span>Before</span>
+              <strong id="originalSize"></strong>
+            </div>
+            <div>
+              <span>After</span>
+              <strong id="cleanedSize"></strong>
+            </div>
+            <div>
+              <span>Saved</span>
+              <strong id="percentSaved"></strong>
+            </div>
+          </div>
+          <a id="downloadLink" class="download-button" href="#">Download Cleaned File</a>
+        </section>
+      </section>
+
+      <section class="features" aria-label="Features">
+        <div>Removes excess formatting</div>
+        <div>Reduces file size</div>
+        <div>Keeps your workbook usable</div>
+      </section>
+
+      <p class="privacy-note">Files are processed temporarily and deleted after cleaning.</p>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
