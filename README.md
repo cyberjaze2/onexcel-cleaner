@@ -27,9 +27,11 @@ Open `http://127.0.0.1:8000` in your browser.
    - Framework Preset: **Other**
    - Build Command: leave empty
    - Output Directory: leave empty
-   - Install Command: `pip install -r requirements.txt`
+   - Install Command: leave empty unless Vercel asks for one
 5. Deploy the project.
 6. In the project settings, rename the project to `onexcel-cleaner` if needed. Vercel should then use `https://onexcel-cleaner.vercel.app` if that subdomain is available.
+
+If deployment fails immediately after cloning, check that Vercel is importing the repository root that contains `main.py`, `requirements.txt`, `templates/`, `static/`, and `vercel.json`.
 
 ## Test With Sample Files
 
